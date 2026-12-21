@@ -1,0 +1,484 @@
+@charset "UTF-8";
+
+/*-------------------------------------------
+色の設定
+-------------------------------------------*/
+:root {
+  --color-white: #fff;
+  --color-black: #353535;
+  --border-color: #cacaca;
+}
+
+/*-------------------------------------------
+共通基本スタイル
+-------------------------------------------*/
+body {
+  font-family: "Hiragino Mincho Pro", "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  color: var(--color-white);
+  margin: 0;
+  background: var(--color-black);
+}
+
+img {
+  width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.85;
+  transition: 0.3s;
+}
+
+.u-wrapper {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media screen and (max-width: 900px) {
+  .u-wrapper {
+    padding: 0 15px;
+  }
+}
+
+.u-mainTitle {
+  font-size: 32px;
+  color: var(--color-white);
+  margin: 32px 0;
+}
+
+.u-button {
+  width: 240px;
+  height: 50px;
+  color: var(--color-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--color-white);
+  margin: 0 auto;
+}
+
+.u-button-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+/*-------------------------------------------
+ヘッダー & ハンバーガーボタン
+-------------------------------------------*/
+.header {
+  padding: 20px 0;
+  position: relative;
+  z-index: 20;
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  width: 160px;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* 右上の三本線ボタン */
+.header__toggleBtn {
+  cursor: pointer;
+  width: 30px;
+  height: 24px;
+  position: relative;
+  z-index: 101 !important; /* メニューより常に手前に配置 */
+}
+
+.header__toggleBtn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-white);
+  position: absolute;
+  transition: all 0.3s;
+}
+
+.header__toggleBtn span:nth-child(1) { top: 0; }
+.header__toggleBtn span:nth-child(2) { top: 11px; }
+.header__toggleBtn span:nth-child(3) { bottom: 0; }
+
+/*-------------------------------------------
+引き出しメニュー（左側・白背景）
+-------------------------------------------*/
+.header__menu {
+  position: fixed !important;
+  top: 0 !important;
+  left: -100% !important;        /* 通常時は画面左外に隠す */
+  width: 80% !important;
+  max-width: 300px !important;
+  height: 100vh !important;
+  background-color: #ffffff !important; /* ★白背景を絶対保持 */
+  padding: 80px 30px !important;
+  z-index: 100 !important;
+  transition: left 0.4s ease !important;
+}
+
+.header__menu-logo {
+  margin-bottom: 25px;
+}
+
+.header__menu-logo img {
+  width: 115px;
+  height: auto;
+  filter: brightness(0);          /* ロゴを黒色表示 */
+}
+
+.header__menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header__menu a {
+  color: #353535 !important;      /* メニュー文字色を黒に固定 */
+}
+
+/*-------------------------------------------
+暗い背景（マスク）
+-------------------------------------------*/
+#mask {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  z-index: 90 !important;
+  cursor: pointer;
+}
+
+/*-------------------------------------------
+メニューが開いた時（openクラス付与時）
+-------------------------------------------*/
+body.open .header__menu {
+  left: 0 !important;             /* 左からスライド表示 */
+}
+
+body.open .header__toggleBtn span {
+  background-color: #353535 !important; /* ボタンを黒色に変化 */
+}
+
+body.open .header__toggleBtn span:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+body.open .header__toggleBtn span:nth-child(2) {
+  opacity: 0;
+}
+body.open .header__toggleBtn span:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+/*-------------------------------------------
+各ページコンテンツ（グリッド・詳細・テーブル）
+-------------------------------------------*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.grid__title {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.grid__price {
+  font-size: 14px;
+}
+
+/* 通常のグリッド画像は同じ比率・高さで揃える */
+.grid__item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* 1. ホーム（index.html）の1枚目だけ縦2行分に広げる（PC表示） */
+@media screen and (min-width: 769px) {
+  .grid--home .grid__item:first-child {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .grid--home .grid__item:first-child a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .grid--home .grid__item:first-child img {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+}
+
+/* 2. 商品一覧（products.html）は1枚目も他と同じ通常サイズ */
+.grid--products .grid__item:first-child {
+  grid-row: auto;
+}
+
+.grid--products .grid__item:first-child img {
+  aspect-ratio: 4 / 3;
+  height: auto;
+}
+
+/* 3. 「人気の商品」3つは横3列でサイズを大きくする */
+.grid--popular {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.grid--popular .grid__item img {
+  aspect-ratio: 16 / 10; /* 商品一覧より大きめ・ゆったりした比率 */
+  object-fit: cover;
+}
+
+.grid--popular .grid__title {
+  font-size: 16px;
+}
+
+.grid--popular .grid__price {
+  font-size: 15px;
+}
+
+/* スマホ・タブレット表示（768px以下） */
+@media screen and (max-width: 768px) {
+  .grid,
+  .grid--popular {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--popular .grid__item img {
+    aspect-ratio: 4 / 3;
+  }
+}
+/* 商品詳細 */
+.item-detail {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+@media screen and (max-width: 768px) {
+  .item-detail {
+    flex-direction: column;
+  }
+}
+
+.item-detail__img {
+  flex: 1;
+}
+
+.item-detail__content {
+  flex: 1;
+}
+
+.item-detail__title {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.item-detail__price {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.item-detail__quantity {
+  margin-bottom: 20px;
+}
+
+.item-detail__quantity label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.item-detail__quantity input {
+  width: 240px;
+  height: 45px;
+  padding: 0 12px;
+  background-color: #ffffff;
+  color: #353535;
+  border: 1px solid #cacaca;
+  font-size: 16px;
+}
+
+.item-detail__btn {
+  margin: 0 0 30px 0 !important;
+
+  }  
+
+/* 私たちについて・会社概要 */
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.about-content__img {
+  flex: 1;
+}
+
+.about-content__img img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-content__text {
+  flex: 1;
+}
+
+.about-content__text h2 {
+  font-size: 24px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.about-content__text p {
+  font-size: 15px;
+  line-height:  1.9;
+  margin-bottom: 20px;
+}
+
+.about-content__text p:last-child{
+  margin-bottom: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .about-content {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-content__text h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+}
+
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.company-table th,
+.company-table td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.company-table th {
+  width: 30%;
+}
+
+.company-map{
+  margin: 100;
+  width: 100%
+}
+
+.company-map iframe{
+  width: 100%;
+  border-radius: 4px;
+}
+/*-------------------------------------------
+会社概要 左右2カラムレイアウト
+-------------------------------------------*/
+.company-flex {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* 左側：テーブルの幅設定 */
+.company-flex .company-table {
+  flex: 1;
+  width: 50%;
+}
+
+/* 右側：マップの幅・高さ設定 */
+.company-flex .company-map {
+  flex: 1;
+  width: 50%;
+  margin-top: 0;
+  min-height: 350px;
+}
+
+.company-flex .company-map iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 350px;
+}
+
+/* スマホ対応（768px以下で縦並びにする） */
+@media screen and (max-width: 768px) {
+  .company-flex {
+    flex-direction: column;
+  }
+  .company-flex .company-map,
+  .company-flex .company-table {
+    width: 100%;
+  }
+}
+
+/*-------------------------------------------
+フッター
+-------------------------------------------*/
+.footer {
+  padding: 40px 0 20px;
+  background-color: #fff;
+  color: #353535;
+  margin-top: 60px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer__menu ul {
+  display: flex;
+  gap: 20px;
+}
+
+.footer__menu-link {
+  color: #353535;
+  font-size: 14px;
+}
+
+.footer__copyright {
+  font-size: 12px;
+  color: #353535;
+  text-align: right;
+}
+
+.footer__logo img {
+  width: 150px;
+  height: auto;
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会社概要 | うつわ屋こはる</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="body">
+
+  <!-- 共通ヘッダー -->
+  <header class="header u-wrapper">
+    <div class="header__inner">
+      <h1>
+        <a href="index.html">
+          <img class="header__logo" src="image/logo.png" alt="うつわ屋こはる" />
+        </a>
+      </h1>
+
+      <div class="header__toggleBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav class="header__menu">
+        <div class="header__menu-logo">
+          <img src="image/logo.png" alt="うつわ屋こはる" />
+        </div>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="products.html">商品一覧</a></li>
+          <li><a href="about.html">私たちについて</a></li>
+          <li><a href="company.html">会社概要</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="mask"></div>
+<!-- メインコンテンツ（会社概要） -->
+<main class="main u-wrapper">
+  <h2 class="u-mainTitle">会社概要</h2>
+
+  <!-- ★この company-flex でテーブルとマップの両方を囲むのが必須です -->
+  <div class="company-flex">
+    <!-- テーブル -->
+    <table class="company-table">
+      <tr>
+        <th>店名</th>
+        <td>うつわ屋こはる</td>
+      </tr>
+      <tr>
+        <th>会社名</th>
+        <td>株式会社こはるクラフト</td>
+      </tr>
+      <tr>
+        <th>所在地</th>
+        <td>〒070-8072 北海道旭川市二条</td>
+      </tr>
+      <tr>
+        <th>設立</th>
+        <td>2020年 4月</td>
+      </tr>
+      <tr>
+        <th>事業内容</th>
+        <td>和食器・陶器の企画・販売、クラフト商品のECサイト運営</td>
+      </tr>
+    </table>
+
+    <!-- マップ -->
+    <!-- マップ -->
+    <div class="company-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d32896.17052113271!2d142.36790775!3d43.76421455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0ce6145c880861%3A0x4fd05eecf62e3cda!2z5YyX5rW36YGT5pet5bed5biC77yS5p2h6YCa!5e1!3m2!1sja!2sjp!4v1796360279368!5m2!1sja!2sjp"
+        width="600"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</main>
+
+
+  <!-- 共通フッター -->
+  <footer class="footer">
+    <div class="footer-inner u-wrapper">
+      <div class="footer__logo">
+        <img src="image/logo.png" alt="うつわ屋こはる"/>
+      </div>
+      <nav class="footer__menu">
+        <ul>
+          <li><a href="index.html" class="footer__menu-link">ホーム</a></li>
+          <li><a href="products.html" class="footer__menu-link">商品一覧</a></li>
+          <li><a href="company.html" class="footer__menu-link">会社概要</a></li>
+          <li><a href="about.html" class="footer__menu-link">私たちについて</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copyright">&copy; うつわ屋こはる All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
